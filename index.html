@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
@@ -7,44 +7,31 @@
     <meta name="description" content="">
     <meta name="author" content="Abdul Gamal">
     <meta name="generator" content="Gml Project 1.0">
-    <meta name="title" content="IDI WILAYAH KEPRI"/>
+    <meta name="title" content="IDI TANJUNG PINANG"/>
 	<meta name="description" content="Alamat: Ruko Trafalgar No. 11, Taman Dutamas, Batam, Telp./Fax. (0778) 468808" />
-    <title>IDI WILAYAH KEPRI</title>
+    <title>IDI TANJUNG PINANG</title>
     <link rel='icon' id='icon'/>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 	<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <style>
         :root {
-            --primary-color: #0f3d5e;
+            --primary-color: #0f5132;
             --secondary-color: #198754;
             --light-bg: #f8f9fa;
         }
 		
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+            background-color: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        .bg-idi {
-            background-color: var(--primary-color) !important; /* Hijau Medis IDI */
-        }
-        .text-idi {
-            color: #0b6623 !important;
-        }
-        .btn-idi {
-            background-color: #0b6623;
-            color: white;
-        }
-        .btn-idi:hover {
-            background-color: #084d1a;
-            color: white;
-        }
+        
         .navbar {
             background-color: var(--primary-color) !important;
 			z-index: 1050;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         .navbar-brand,.dropdown-item {
             color: #ffffff !important;
@@ -63,8 +50,8 @@
             color: white;
             padding: 40px 0;
             margin-bottom: 30px;
-            border-bottom-left-radius: 10px;
-            border-bottom-right-radius: 10px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
         }
         .drawer-item {
             text-decoration: none;
@@ -86,15 +73,15 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
         .drawer-icon-box {
-            width: 50px;
-            height: 50px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 20px;
             margin-bottom: 10px;
-            background-color: #cfe2ff;
+            background-color: #e8f5e9;
             color: var(--primary-color);
         }
         .avatar-leader {
@@ -104,20 +91,36 @@
             border: 3px solid var(--secondary-color);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-        /* CSS Masonry Layout */
+
+/* CSS Masonry Layout (Vertikal & Responsif) */
 .masonry-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    column-count: 3;
+    column-gap: 1.5rem;
     width: 100%;
-    align-items: start;
 }
 
 .masonry-item {
-    display: block;
+    display: inline-block;
     width: 100%;
-    margin-bottom: 0; /* Jarak antar baris sudah ditangani oleh 'gap' di atas */
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
 }
+
+/* Responsif Tablet (2 Kolom) */
+@media (max-width: 992px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+/* Responsif Handphone (1 Kolom) */
+@media (max-width: 767px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+
 		 .card-info {
             border: none;
             border-radius: 12px;
@@ -170,17 +173,6 @@
 }
 
 /* Responsivitas untuk layar ponsel kecil (Handphone) */
-@media (max-width: 992px) {
-    .masonry-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 576px) {
-    .masonry-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 768px) {
     #gridKotakHariKalenderAgenda .col {
         min-height: 95px !important; /* Berikan ruang lebih tinggi di ponsel agar teks jam muat */
@@ -263,15 +255,7 @@
 .fs-7 {
     font-size: 0.72rem !important;
 }
-        @media (max-width: 1199px) {
-            .masonry-grid { column-count: 3; }
-        }
-        @media (max-width: 991px) {
-            .masonry-grid { column-count: 2; }
-        }
-        @media (max-width: 575px) {
-            .masonry-grid { column-count: 1; }
-        }
+
         .card-branch {
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             border: none;
@@ -292,9 +276,9 @@
 </head>
 <body>
     <!-- NAVBAR RESPONSIF DENGAN DROPDOWN -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-idi sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-idi sticky-top" id="mainNavbarUtama">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html"><img id="logo" src="https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view" style="width: 40px; height: 40px;"> IDI WILAYAH KEPRI</a>
+            <a class="navbar-brand fw-bold" id="navbarBrandUtama" href="index.html"><img id="logo" src="https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view" style="width: 40px; height: 40px;"><span id="navbarBrandTeks">IDI CABANG</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -345,82 +329,92 @@
 					</li>
                 </ul>
                 
-
+                <!-- CONTAINER SIMULASI LOGIN (DINAMIS) -->
+				<div class="d-flex justify-content-center justify-content-lg-end align-items-center mt-3 mt-lg-0" id="loginContainer">
+                    <!-- Tombol Login Awal -->
+                    <button class="btn btn-outline-light d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="bi bi-person-circle"></i> Login Anggota
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
-
-<header class="hero-section py-5 mb-4 text-white" style="background: linear-gradient(135deg, rgba(15, 61, 94, 0.94), rgba(13, 148, 136, 0.88)),
-                url('https://unsplash.com') center/cover no-repeat;
-    color: white;
-    padding: 4.5rem 0;">
-        <div class="container">
-            <div class="col-lg-8">
-                <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
-                    Satu IDI Terus Maju • Provinsi Kepulauan Riau
-                </span>
-                <h1 class="display-5 fw-bold mb-3">IDI Wilayah Kepulauan Riau</h1>
-                <p class="lead mb-4 text-light opacity-90">
-                    Pusat informasi organisasi, pengembangan keprofesian berkelanjutan (P2KB), layanan rekomendasi anggota, dan sinergi kesehatan di seluruh wilayah Kepulauan Riau.
-                </p>
-               
+    <!-- HERO HEADER -->
+    <!-- HERO SECTION DENGAN LOGO RESPONSIF (MOBILE DI ATAS, DESKTOP DI SAMPING) -->
+<header id="mainHeroSection" class="hero-section py-5 mb-4 text-white" style="background: linear-gradient(135deg, #0b6623 0%, #064015 100%);">
+    <div class="container">
+        <!-- Menggunakan Flexbox: Kolom vertikal pada mobile, Baris horizontal pada desktop (md) -->
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-4">
             
+            <!-- 1. Kontainer Logo: Otomatis di atas (order-1) pada mobile/desktop -->
+            <div class="hero-logo-box order-1">
+                <!-- Ilustrasi Logo Medis IDI Bulat Profesional -->
+                <img src="https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view" 
+                     alt="Logo IDI Batam" 
+                     class="img-fluid bg-white rounded-circle p-0 shadow" 
+                     style="width: 100px; height: 100px; object-fit: contain;">
             </div>
+            
+            <!-- 2. Kontainer Teks Utama: Otomatis di bawah logo (order-2) pada mobile -->
+            <div class="hero-text-box order-2 text-center text-md-start">
+                <h2 class="display-6 fw-bold mb-1" style="letter-spacing: 0.5px;" id="heroJudulTeks">
+                    IKATAN DOKTER INDONESIA
+                </h2>
+                <p class="lead mb-0 text-white-50 fw-normal" style="font-size: 1.1rem;" id="heroSubjudulTeks">
+                    Profesional, Integritas, dan Mengabdi untuk Masyarakat
+                </p>
+            </div>
+
         </div>
-    </header>
+    </div>
+</header>
 
 
-    <main class="container-fluid px-3 px-md-4">
+    <main class="container">
         <!-- SECTION 1: KATA PENGANTAR (col-md-6) & APPLICATION DRAWER (col-md-6) -->
-        <section class="row g-4 mb-2">
+        <section class="row g-4 mb-5">
             <!-- Kata Pengantar Ketua -->
-            <div class="col-md-8">
+            <div class="col-md-6" id="boxColKataPengantar">
                 <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
                     <div class="card-body">
 <!-- KATA PENGANTAR BRANDING RESPONSIF (MOBILE DI ATAS, DESKTOP DI SAMPING) -->
 <div class="d-flex flex-column flex-md-row align-items-center text-center text-md-start mb-4">
     
-   
+    <!-- 1. FOTO KETUA: Otomatis di atas pada mobile, otomatis ada margin-bottom (mb-3) sebelum mendeteksi desktop (mb-md-0) -->
     <div class="rounded-circle bg-secondary-subtle p-1 mb-3 mb-md-0 me-0 me-md-3 shadow-sm" style="width: 80px; height: 80px; overflow: hidden; flex-shrink: 0;">
-        <img src="https://lh3.googleusercontent.com/d/1B6tYWkGV2mZ7uijSadmbUJYGhhR6nBof" 
-             alt="Foto Ketua IDI wilayah Kepulauan Riau" 
+        <img id="ketuaFotoImg" src="https://lh3.googleusercontent.com/d/18tKXLBmljI-G1z_-76EPWwVMZnTMStBe" 
+             alt="Foto Ketua IDI Batam" 
              class="rounded-circle img-fluid" 
              style="width: 100%; height: 100%; object-fit: cover;">
     </div>
     
     <!-- 2. TEKS JABATAN: Otomatis berpusat di tengah pada mobile, rata kiri di desktop -->
     <div>
-        <h6 class="card-title fw-bold mb-0 text-info" style="font-size: 1.2rem;">Kata Pengantar</h6>
-        <p class="text-muted small mb-0 fw-semibold">Ketua IDI Wilayah KEPRI</p>
-                        <h4 class="fw-bold mb-3">Bersinergi Membangun Kesehatan Masyarakat Kepulauan Riau</h4>
+        <h5 class="card-title text-idi fw-bold mb-0" style="font-size: 1.2rem;">Kata Pengantar</h5>
+
+        <p id="ketuaJabatanTeks" class="text-muted small mb-0 fw-semibold">Ketua IDI Cabang Kota Batam</p>
     </div>
 
 </div>
-                        
-                        <p class="text-muted small mb-2">
-                            <em>Assalamu’alaikum Warahmatullahi Wabarakatuh, Salam Satu IDI Terus Maju.</em>
-                        </p>
-                        <p class="text-muted small mb-2">
-                            Selamat datang di portal resmi Ikatan Dokter Indonesia (IDI) Wilayah Kepulauan Riau. Media ini hadir untuk memperkuat koordinasi organisasi, pengembangan keprofesian berkelanjutan (P2KB), serta kemudahan layanan bagi seluruh sejawat dokter di 7 kabupaten/kota se-Kepulauan Riau.
-                        </p>
-                        <p class="text-muted small mb-0">
-                            Di tengah tantangan geografis wilayah kepulauan dan perbatasan, kami berkomitmen menjaga marwah profesi, memperjuangkan perlindungan serta kesejahteraan dokter, dan terus bersinergi meningkatkan derajat kesehatan masyarakat.
+
+
+                        <p id="ketuaSambutanTeks" class="card-text text-muted" style="text-align: justify; line-height: 1.7; white-space: pre-line;">............
                         </p>
                         <hr class="text-muted opacity-25 my-3">
-                        <p class="fw-semibold text-success mb-0">dr. Yanuarman, Sp.OG, Subsp. K.FM</p>
+                        <p id="ketuaNamaTeks" class="fw-semibold text-idi mb-0">dr..............</p>
                     </div>
                 </div>
             </div>
 
             <!-- Application Drawer -->
-            <div class="col-md-4">
+            <div class="col-md-6" id="boxColLayananDrawer">
                 <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
                     <div class="card-body">
-                        <h5 class="fw-bold mb-4"><i class="bi bi-grid-3x3-gap-fill text-info me-2"></i>Layanan Cepat (Drawer)</h5>
+                        <h5 class="fw-bold mb-4"><i class="bi bi-grid-3x3-gap-fill text-idi me-2"></i>Layanan Cepat (Drawer)</h5>
                         
 <!-- Wadah Grid untuk Kartu Ikon Menu Dinamis MySQL -->
-<div class="row g-3" id="drawerMenuContainer" align="center" style="overflow-x:auto;height:350px">
+<div class="row g-2" id="drawerMenuContainer" align="center" style="overflow-x:auto;height:300px">
     <div class="col-12 text-center py-4 text-muted small">
         <span class="spinner-border spinner-border-sm text-secondary me-2" role="status"></span>
         Memuat layanan...
@@ -430,343 +424,16 @@
                 </div>
             </div>
         </section>
-<section id="cabang" class="py-4 bg-white border-top rounded-4 mb-2">
-        <div class="container">
-            <div class="text-center mb-4">
-                <h3 class="fw-bold">Struktur IDI Cabang se-Kepulauan Riau</h3>
-                <p class="text-muted">Menaungi seluruh sejawat dokter di 7 Kabupaten/Kota</p>
-            </div>
-            <div class="row g-3">
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://idi-batam.com" target="newtab">IDI Cabang Batam</a></h6>
-                                <small class="text-muted">Kota Batam</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://tanjungpinang.cabangidi.workers.dev" target="newtab">IDI Cabang Tanjungpinang</a></h6>
-                                <small class="text-muted">Kota Tanjungpinang</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://bintan.cabangidi.workers.dev" target="newtab">IDI Cabang Bintan</a></h6>
-                                <small class="text-muted">Kabupaten Bintan</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://karimun.cabangidi.workers.dev" target="newtab">IDI Cabang Karimun</a></h6>
-                                <small class="text-muted">Kabupaten Karimun</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://lingga.cabangidi.workers.dev" target="newtab">IDI Cabang Lingga</a></h6>
-                                <small class="text-muted">Kabupaten Lingga</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://natuna.cabangidi.workers.dev" target="newtab">IDI Cabang Natuna</a></h6>
-                                <small class="text-muted">Kabupaten Natuna</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="card border rounded-3 bg-light">
-                        <div class="card-body py-3 d-flex align-items-center justify-content-md-center">
-                            <i class="bi bi-hospital text-primary fs-4 me-3"></i>
-                            <div>
-                                <h6 class="fw-bold mb-0"><a href="https://anambas.cabangidi.workers.dev" target="newtab">IDI Cabang Kepulauan Anambas</a></h6>
-                                <small class="text-muted">Kabupaten Kepulauan Anambas</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Section Perhimpunan Dokter Spesialis Kepulauan Riau -->
-<section id="perhimpunan-spesialis" class="py-4 bg-white border-top rounded-4 mb-2">
-    <div class="container-fluid px-3 px-md-5">
-        <div class="text-center mb-4">
-            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill mb-2 fw-semibold">
-                Perhimpunan Profesi & Spesialis
-            </span>
-            <h3 class="fw-bold mb-1">Perhimpunan Dokter Spesialis Wilayah Kepulauan Riau</h3>
-            <p class="text-muted small mb-3">Wadah perhimpunan dokter spesialis cabang/komisariat Provinsi Kepulauan Riau</p>
-            
-            <!-- Kotak Pencarian Cepat -->
-            <div class="mx-auto" style="max-width: 420px;">
-                <div class="input-group input-group-sm shadow-sm">
-                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" id="searchPerhimpunanInput" class="form-control border-start-0 ps-1" placeholder="Cari singkatan atau spesialisasi (misal: PAPDI, POGI, IDAI)..." oninput="filterPerhimpunanKepri(this.value)">
-                </div>
-            </div>
-        </div>
-
-        <div class="row g-3" id="listPerhimpunanGrid">
-            <!-- 1. PAPDI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3"><i class="bi bi-heart-pulse fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PAPDI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Penyakit Dalam Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. POGI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-danger bg-opacity-10 text-danger rounded-3 p-2 me-3"><i class="bi bi-gender-female fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">POGI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perkumpulan Obstetri dan Ginekologi Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. IDAI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-info bg-opacity-10 text-info rounded-3 p-2 me-3"><i class="bi bi-emoji-smile fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">IDAI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Ikatan Dokter Anak Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. IKABI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-2 me-3"><i class="bi bi-bandaid fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">IKABI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Bedah Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. PERKI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-danger bg-opacity-10 text-danger rounded-3 p-2 me-3"><i class="bi bi-activity fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERKI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Kardiovaskular Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. PDPI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-success bg-opacity-10 text-success rounded-3 p-2 me-3"><i class="bi bi-lungs fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PDPI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Paru Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- 7. PERDOSNI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3"><i class="bi bi-diagram-3 fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERDOSNI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Neurologi Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 8. PERDATIN -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-secondary bg-opacity-10 text-secondary rounded-3 p-2 me-3"><i class="bi bi-shield-plus fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERDATIN Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Anestesiologi & Terapi Intensif</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 9. PERDAMI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-info bg-opacity-10 text-info rounded-3 p-2 me-3"><i class="bi bi-eye fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERDAMI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Mata Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 10. PERHATI-KL -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-success bg-opacity-10 text-success rounded-3 p-2 me-3"><i class="bi bi-ear fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERHATI-KL Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis THT-BKL Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 11. PERDOSKI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-2 me-3"><i class="bi bi-stars fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERDOSKI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Kulit dan Kelamin Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 12. PDSRI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-dark bg-opacity-10 text-dark rounded-3 p-2 me-3"><i class="bi bi-radioactive fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PDSRI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Radiologi Klinik Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- 13. PDS PatKLIn -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3"><i class="bi bi-droplet-half fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PDS PatKLIn Batam–Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Patologi Klinik & Kedokteran Lab</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 14. PERDOSRI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-success bg-opacity-10 text-success rounded-3 p-2 me-3"><i class="bi bi-person-walking fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PERDOSRI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Kedokteran Fisik & Rehabilitasi</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 15. PDSKJI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-info bg-opacity-10 text-info rounded-3 p-2 me-3"><i class="bi bi-peace fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PDSKJI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Kedokteran Jiwa Indonesia</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 16. PABOI -->
-            <div class="col-md-4 col-lg-3 col-sm-6 item-perhimpunan">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <div class="card-body py-3 d-flex align-items-start">
-                        <div class="bg-secondary bg-opacity-10 text-secondary rounded-3 p-2 me-3"><i class="bi bi-universal-access fs-5"></i></div>
-                        <div>
-                            <h6 class="fw-bold mb-1 text-dark">PABOI Kepri</h6>
-                            <small class="text-muted d-block lh-sm">Perhimpunan Dokter Spesialis Orthopaedi & Traumatologi</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<script>
-    function filterPerhimpunanKepri(keyword) {
-        const q = keyword.toLowerCase().trim();
-        document.querySelectorAll('#listPerhimpunanGrid .item-perhimpunan').forEach(card => {
-            card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-    }
-</script>
 
         <!-- SECTION 2: INFO SECTION MASONRY WITH JAVASCRIPT LOOPING -->
-        <section class="mb-2">
+        <section class="container mb-5">
                         
             <!-- Wadah Grid Masonry -->
-            <div id="masonryContainer" class="masonry-grid">
+            <div  id="masonryContainer" class="masonry-grid">
                 <!-- Elemen Card akan disuntikkan secara dinamis di sini oleh JavaScript -->
             </div>
         </section>
-        
     </main>
-    
 	<!-- MODAL GENERAL FULLSCREEN REUSABLE -->
     <div class="modal fade" id="generalFullscreenModal" data-bs-backdrop="false" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-fullscreen">
@@ -831,7 +498,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-idi text-white">
-                <h5 class="modal-title fw-bold" id="loginModalLabel"><i class="bi bi-lock-fill me-2"></i>Akses Anggota</h5>
+                <h5 class="modal-title fw-bold" id="loginModalLabel"><i class="bi bi-lock-fill me-2"></i>Akses Anggota IDI</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -855,19 +522,26 @@
                         <div id="errorAlertContainer"></div>
 
                         <form id="formSimulasiLogin">
-                            <div class="mb-3">
-                                <label for="inputWA" class="form-label fw-semibold text-secondary">Nomor WhatsApp</label>
-						   <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-secondary">+62</span>
-                                <input type="tel" class="form-control" id="inputWA" placeholder="811000000" pattern="[0-9]+" required>
-                           </div>
-                            </div>
-                            <div class="mb-4">
-                                <label for="inputPassword" class="form-label fw-semibold text-secondary">Kata Sandi</label>
-                                <input type="password" class="form-control" id="inputPassword" placeholder="*******" required>
-                            </div>
-                            <button type="submit" class="btn btn-idi w-100 py-2 fw-bold">Login</button>
-                        </form>
+    <div class="mb-3">
+        <label for="inputWA" class="form-label fw-semibold text-secondary">Nomor WhatsApp</label>
+        <div class="input-group">
+            <span class="input-group-text bg-light fw-bold text-secondary">+62</span>
+            <input type="tel" class="form-control" id="inputWA" placeholder="811000000" pattern="[0-9]+" required>
+        </div>
+    </div>
+    <div class="mb-4">
+        <label for="inputPassword" class="form-label fw-semibold text-secondary">Kata Sandi</label>
+        <div class="input-group">
+            <input type="password" class="form-control" id="inputPassword" placeholder="******" required>
+            <button class="btn btn-outline-secondary" type="button" title="Lihat/Sembunyikan Sandi"
+                    onclick="const p = document.getElementById('inputPassword'); const ic = this.querySelector('i'); if (p.type === 'password') { p.type = 'text'; ic.classList.replace('bi-eye', 'bi-eye-slash'); } else { p.type = 'password'; ic.classList.replace('bi-eye-slash', 'bi-eye'); }">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-idi w-100 py-2 fw-bold">Login</button>
+</form>
+
                     </div>
 <!-- Tab Pane: REGISTRASI -->
 <div class="tab-pane fade" id="register-pane" role="tabpanel" aria-labelledby="register-tab">
@@ -955,16 +629,16 @@
         </div>
     </div>
 </div>
-    <footer class="text-white py-4" style="background-color: var(--primary-color);">
-        <div class="container text-center">
-            <p class="fw-bold mb-1">Ikatan Dokter Indonesia (IDI) Wilayah Kepulauan Riau</p>
-            <small class="text-light opacity-75 d-block mb-2">Menjunjung Tinggi Sumpah Dokter & Kode Etik Kedokteran Indonesia (KODEKI)</small>
-            <small class="text-info">&copy; 2026 IDI Wilayah Kepulauan Riau. All Rights Reserved.</small>
+    <footer class="text-center">
+        <div class="container">
+            <p id="footerTeksUtama" class="mb-1 small">&copy; 2026 Ikatan Dokter Indonesia (IDI) Cabang Kota Batam. All Rights Reserved.</p>
+            <p id="footerTeksSub" class="mb-0 text-muted xs-small" style="font-size: 0.8rem;">Dibuat menggunakan Bootstrap 5 & JavaScript Masonry Grid Layout.</p>
         </div>
     </footer>
 
     <!-- Bootstrap 5.3.3 Bundle with Popper.js -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <!-- JAVASCRIPT LOOPING UNTUK CARD INFO -->
     <script>
     $('#icon').attr('href','https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view')
